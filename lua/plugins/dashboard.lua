@@ -8,7 +8,7 @@ return {
             'nvim-tree/nvim-web-devicons',
             {
                 'MaximilianLloyd/ascii.nvim',
-                dependencies = { "MuniTanjim/nui.nvim" }
+                dependencies = { "MunifTanjim/nui.nvim" }
             }
         },
         config = function()
