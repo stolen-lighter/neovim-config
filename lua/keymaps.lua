@@ -11,3 +11,13 @@ vim.keymap.set("n", "<Esc>", function()
         end
     end
 end, { desc = "Clear search highlight and close floating windows" })
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("UserLspKeymaps", { clear = true }),
+    callback = function(args)
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Go to definition" })
+        vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+            vim.lsp.buf.format({ async = true })
+        end, { buffer = args.buf, desc = "Format buffer" })
+    end,
+})

@@ -6,12 +6,19 @@ return {
         build = ":TSUpdate",
         config = function()
             -- Install your core parsers asynchronously
-            require("nvim-treesitter").install({ "c", "lua", "vim", "vimdoc", "query" })
+            require("nvim-treesitter").install({
+                "c", "cpp", "lua", "vim", "vimdoc", "query",
+                "rust", "typescript", "tsx", "javascript",
+                "html", "css", "java", "qmljs",
+                "markdown", "markdown_inline",
+            })
 
-            -- Enable native Neovim Treesitter highlighting for every filetype with a parser
+            -- Enable native Neovim Treesitter highlighting for every file buffer with a parser
             vim.api.nvim_create_autocmd("FileType", {
                 callback = function(args)
-                    pcall(vim.treesitter.start, args.buf)
+                    if vim.bo[args.buf].buftype == "" then
+                        pcall(vim.treesitter.start, args.buf)
+                    end
                 end,
             })
         end,

@@ -22,6 +22,12 @@ vim.opt.virtualedit = "block"
 vim.opt.inccommand = "split"
 
 vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
+vim.opt.undofile = true
+vim.opt.signcolumn = "yes"
+vim.opt.smartcase = true
+vim.opt.signcolumn = "yes"
 
 vim.opt.termguicolors = true
 

@@ -9,6 +9,13 @@ return {
             end,
             desc = "Fuzzy find files in ~/coding",
         },
+        {
+            "<leader>fF",
+            function()
+                require("fzf-lua").files()
+            end,
+            desc = "Fuzzy find files in current directory",
+        },
 
         {
             "<leader>fd",
@@ -38,6 +45,13 @@ return {
                 require("fzf-lua").live_grep({ cwd = "~/coding" })
             end,
             desc = "Live grep text in ~/coding",
+        },
+        {
+            "<leader>fG",
+            function()
+                require("fzf-lua").live_grep()
+            end,
+            desc = "Live grep text in current directory",
         },
     },
     opts = {},
