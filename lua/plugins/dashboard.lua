@@ -31,7 +31,7 @@ return {
                     -- The doom theme requires center buttons to be defined
                     center = {
                         { action = "lua require('fzf-lua').files({ cwd = '~/coding' })", desc = ' Find file',       icon = ' ', key = 'f' },
-                        { action = "lua vim.api.nvim_input('<Space>fd')",   desc = ' Find direcory',    icon = ' ', key = 'd' },
+                        { action = "lua vim.api.nvim_input('<Space>fd')",   desc = ' Find directory',    icon = ' ', key = 'd' },
                         { action = "lua require('fzf-lua').live_grep({ cwd = '~/coding' })",  desc = ' Find text',       icon = ' ', key = 'g' },
                         { action = 'Lazy',                 desc = ' Lazy Plugins',    icon = '󰒲 ', key = 'l' },
                         { action = 'qa',                   desc = ' Quit',            icon = ' ', key = 'q' },

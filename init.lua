@@ -20,5 +20,5 @@ require("lazy").setup({
     spec = {
         { import = "plugins" },
     },
-    checket = { enabled = false },
+    checker = { enabled = false },
 })

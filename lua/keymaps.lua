@@ -1,5 +1,3 @@
-vim.keymap.set("n", "zR", "zR", { desc = "Open all folds" })
-vim.keymap.set("n", "zM", "zM", { desc = "Close all folds" })
 vim.keymap.set("n", "<leader>f", "za", { desc = "Toggle fold under cursor" })
 
 vim.keymap.set('n', '<leader>;', 'mzA;<Esc>`zo', { desc = "Append semicolon and preserve cursor position" })

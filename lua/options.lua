@@ -7,15 +7,9 @@ vim.opt.splitright = true
 vim.opt.wrap = false
 
 vim.opt.expandtab = true
-vim.opt.tabstop = 8
-vim.opt.shiftwidth = 8
-
--- Code Folding settings
-vim.opt.foldmethod = "expr"                        -- Use an expression to determine folds
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use Treesitter for the folding logic
-vim.opt.foldlevel = 99                             -- Don't fold anything by default when opening a file
-vim.opt.foldlevelstart = 99                        -- Keep folds open when opening a file
-vim.opt.foldenable = true                          -- Enable the folding feature
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.softtabstop = 4
 
 -- Synchronizes the system clipboard
 -- with Neovim's clipboard
@@ -36,7 +30,6 @@ vim.g.mapleader = " "
 -- Disable netrw for nvim-tree
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
-vim.opt.termguicolors = true
 
 -- Set up diagnostics
 vim.diagnostic.config({
