@@ -6,7 +6,7 @@ return {
         "mason-org/mason-lspconfig.nvim",
         event = { "BufReadPre", "BufNewFile" },
         dependencies = {
-            {"mason-org/mason.nvim", opts = {} },
+            { "mason-org/mason.nvim", opts = {} },
             "neovim/nvim-lspconfig",
             "saghen/blink.cmp",
         },
@@ -18,24 +18,29 @@ return {
             })
 
             require("mason-lspconfig").setup({
+                -- Only keep JS/Node-based servers in Mason; compiled binaries fail on Void musl
                 ensure_installed = {
-                    "clangd",
-                    "rust_analyzer",
                     "vtsls",
                     "tailwindcss",
-                    "lua_ls"
                 },
             })
 
-            vim.lsp.config('qmlls', {
+            -- Enable native musl LSP binaries installed via xbps-install
+            vim.lsp.enable({
+                "clangd",
+                "rust_analyzer",
+                "lua_ls",
+            })
+
+            vim.lsp.config("qmlls", {
                 capabilities = capabilities,
                 cmd = {
                     "qmlls",
                     "-E",
-                    "-I", "/usr/lib/qt6/qml"
-                }
+                    "-I", "/usr/lib/qt6/qml",
+                },
             })
-            vim.lsp.enable('qmlls')
+            vim.lsp.enable("qmlls")
         end,
     },
 }
